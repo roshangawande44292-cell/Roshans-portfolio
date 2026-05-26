@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roshan Gawande — Assistant Project Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --accent1: #f5a623;
+  --accent2: #ff6b35;
+  --grad: linear-gradient(135deg, #f5a623, #ff6b35);
+  --text: #f0ede6;
+  --text2: #888880;
+  --border: rgba(245,166,35,0.15);
+  --font-d: 'Syne', sans-serif;
+  --font-m: 'DM Mono', monospace;
+  --r: 4px;
+  --gap: clamp(3.5rem, 9vw, 8rem);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--font-d); cursor: none; overflow-x: hidden; }
+
+/* CURSOR */
+#cd { position:fixed;width:10px;height:10px;background:var(--accent1);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference; }
+#cr { position:fixed;width:38px;height:38px;border:1.5px solid var(--accent1);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);mix-blend-mode:difference; }
+
+/* NAV */
+nav { position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4rem;transition:background 0.4s,border-bottom 0.4s; }
+nav.sc { background:rgba(10,10,10,0.88);backdrop-filter:blur(14px);border-bottom:0.5px solid var(--border); }
+.nl { font-family:var(--font-m);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text);text-decoration:none; }
+.nr { display:flex;gap:2.5rem;align-items:center; }
+.nr a { font-family:var(--font-m);font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color 0.2s; }
+.nr a:hover { color:var(--text); }
+.avail { display:flex;align-items:center;gap:7px;font-family:var(--font-m);font-size:11px;color:#4caf50;letter-spacing:0.06em; }
+.dot { width:7px;height:7px;border-radius:50%;background:#4caf50;animation:blink 1.4s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:0.15} }
+
+/* HERO */
+#hero { height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4rem 5rem;position:relative;overflow:hidden; }
+.hbg { position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(90deg,rgba(245,166,35,0.03) 0px,rgba(245,166,35,0.03) 1px,transparent 1px,transparent 80px); }
+.hbg2 { position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(245,166,35,0.02) 0px,rgba(245,166,35,0.02) 1px,transparent 1px,transparent 80px); }
+.hbadge { font-family:var(--font-m);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent1);margin-bottom:2rem;opacity:0;display:flex;align-items:center;gap:10px; }
+.hbadge::before { content:'';display:inline-block;width:28px;height:1px;background:var(--accent1); }
+.ht { font-size:clamp(4rem,10.5vw,12rem);font-weight:800;line-height:0.9;letter-spacing:-0.03em;margin-bottom:2.5rem; }
+.ht .w { display:inline-block;overflow:hidden;margin-right:0.2em; }
+.ht .w span { display:inline-block;transform:translateY(110%);opacity:0; }
+.ht .ol { -webkit-text-stroke:1.5px var(--text);color:transparent; }
+.hsub { display:flex;align-items:flex-end;justify-content:space-between;gap:2rem; }
+.htag { font-family:var(--font-m);font-size:clamp(12px,1.4vw,15px);color:var(--text2);line-height:1.75;max-width:480px;opacity:0;transform:translateY(20px); }
+.scue { font-family:var(--font-m);font-size:11px;color:var(--text2);letter-spacing:0.1em;display:flex;align-items:center;gap:8px;text-decoration:none;opacity:0;transition:color 0.2s; }
+.scue:hover { color:var(--accent1); }
+.scue::after { content:'↓';font-size:18px;animation:bob 2s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0)}50%{transform:translateY(6px)} }
+
+/* TICKER */
+.tkw { overflow:hidden;border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);padding:1rem 0;background:var(--bg2); }
+.tkt { display:flex;white-space:nowrap;animation:tk 30s linear infinite; }
+.tki { font-family:var(--font-m);font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text2);padding:0 2.5rem;display:flex;align-items:center;gap:2.5rem; }
+.tki::after { content:'·';color:var(--accent1);font-size:18px; }
+@keyframes tk { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+
+/* SECTIONS */
+section { padding:var(--gap) 4rem; }
+.sl { font-family:var(--font-m);font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--accent1);margin-bottom:3rem;display:flex;align-items:center;gap:12px; }
+.sl::after { content:'';flex:1;height:0.5px;background:var(--border); }
+.rv { opacity:0;transform:translateY(42px);transition:opacity 0.7s ease,transform 0.7s ease; }
+.rv.on { opacity:1;transform:none; }
+
+/* ABOUT */
+#about { background:var(--bg2); }
+.ag { display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center; }
+.aq { font-size:clamp(1.6rem,3vw,2.8rem);font-weight:700;line-height:1.2;letter-spacing:-0.02em; }
+.aq em { color:var(--accent1);font-style:normal; }
+.as { display:grid;grid-template-columns:1fr 1fr;gap:2rem; }
+.ast { border:0.5px solid var(--border);padding:1.8rem;border-radius:var(--r); }
+.asn { font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:800;color:var(--accent1);font-family:var(--font-m);letter-spacing:-0.04em;line-height:1; }
+.asl { font-family:var(--font-m);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);margin-top:0.5rem; }
+
+/* SKILLS */
+.sg { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:var(--border);border:0.5px solid var(--border); }
+.sk { background:var(--bg);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.3s; }
+.sk:hover { background:var(--bg2); }
+.sk::after { content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1); }
+.sk:hover::after { transform:scaleX(1); }
+.ski { font-family:var(--font-m);font-size:11px;color:var(--accent1);letter-spacing:0.1em;margin-bottom:1.2rem; }
+.skt { font-size:1.2rem;font-weight:700;margin-bottom:0.8rem; }
+.skd { font-family:var(--font-m);font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:1.2rem; }
+.tags { display:flex;flex-wrap:wrap;gap:6px; }
+.tag { font-family:var(--font-m);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;padding:3px 10px;border:0.5px solid var(--border);border-radius:2px;color:var(--text2); }
+
+/* EXPERIENCE */
+#exp { background:var(--bg2); }
+.el { display:flex;flex-direction:column; }
+.er { display:grid;grid-template-columns:3fr 2fr 1fr;align-items:center;gap:2rem;padding:2rem 0;border-top:0.5px solid var(--border);position:relative;overflow:hidden;transition:padding-left 0.3s cubic-bezier(0.16,1,0.3,1),background 0.3s;cursor:default; }
+.er::before { content:'→';position:absolute;left:-2.5rem;font-size:1.4rem;color:var(--accent1);transition:left 0.35s cubic-bezier(0.16,1,0.3,1); }
+.er:hover { padding-left:2.5rem;background:rgba(245,166,35,0.03); }
+.er:hover::before { left:0; }
+.en { font-size:clamp(1rem,2vw,1.35rem);font-weight:700; }
+.er2 { font-family:var(--font-m);font-size:12px;color:var(--text2);margin-top:4px;line-height:1.6; }
+.ey { font-family:var(--font-m);font-size:12px;color:var(--text2);text-align:right; }
+
+/* AWARDS */
+#awards { background:var(--bg); }
+.aw-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem; }
+.aw-card { border:0.5px solid var(--border);padding:2rem;border-radius:var(--r);position:relative;transition:border-color 0.3s,background 0.3s; }
+.aw-card:hover { border-color:var(--accent1);background:rgba(245,166,35,0.04); }
+.aw-icon { font-size:1.6rem;margin-bottom:1rem; }
+.aw-title { font-size:1rem;font-weight:700;margin-bottom:0.5rem; }
+.aw-sub { font-family:var(--font-m);font-size:12px;color:var(--text2);line-height:1.65; }
+.aw-year { font-family:var(--font-m);font-size:11px;color:var(--accent1);margin-top:0.75rem;letter-spacing:0.06em; }
+
+/* EDUCATION */
+.edu-grid { display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem; }
+.edu-card { border:0.5px solid var(--border);padding:2rem;border-radius:var(--r);position:relative;transition:border-color 0.3s; }
+.edu-card:hover { border-color:var(--accent1); }
+.edu-deg { font-size:1rem;font-weight:700;margin-bottom:0.4rem; }
+.edu-sch { font-family:var(--font-m);font-size:12px;color:var(--text2); }
+.edu-sc { position:absolute;top:1.5rem;right:1.5rem;font-family:var(--font-m);font-size:11px;color:var(--accent1);letter-spacing:0.06em; }
+.edu-yr { font-family:var(--font-m);font-size:11px;color:var(--text2);margin-top:0.5rem; }
+
+/* CONTACT */
+#contact { background:var(--bg2);text-align:center;padding:var(--gap) 4rem; }
+.ch { font-size:clamp(4rem,10vw,10rem);font-weight:800;line-height:0.9;letter-spacing:-0.04em;margin-bottom:2.5rem; }
+.ch span { -webkit-text-stroke:1.5px var(--text);color:transparent; }
+.cs { font-family:var(--font-m);font-size:14px;color:var(--text2);margin-bottom:3rem;line-height:1.8; }
+.cta { display:inline-flex;align-items:center;gap:10px;font-family:var(--font-m);font-size:13px;letter-spacing:0.1em;text-transform:uppercase;padding:1rem 2.5rem;background:var(--grad);color:#0a0a0a;border:none;border-radius:2px;text-decoration:none;font-weight:500;transition:transform 0.2s,box-shadow 0.2s; }
+.cta:hover { transform:translateY(-2px);box-shadow:0 12px 40px rgba(245,166,35,0.25); }
+.soc { display:flex;justify-content:center;gap:2rem;margin-top:2.5rem; }
+.soc a { font-family:var(--font-m);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text2);text-decoration:none;transition:color 0.2s; }
+.soc a:hover { color:var(--accent1); }
+
+/* FOOTER */
+footer { display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4rem;border-top:0.5px solid var(--border);font-family:var(--font-m);font-size:11px;color:var(--text2);letter-spacing:0.06em; }
+footer a { color:var(--text2);text-decoration:none;transition:color 0.2s; }
+footer a:hover { color:var(--accent1); }
+
+/* MOBILE */
+@media (max-width:768px) {
+  nav { padding:1.2rem 1.5rem; }
+  .avail { display:none; }
+  #hero,section,#contact,footer { padding-left:1.5rem;padding-right:1.5rem; }
+  .ag,.as,.sg,.aw-grid,.edu-grid { grid-template-columns:1fr; }
+  .er { grid-template-columns:1fr;gap:0.5rem; }
+  .ey { text-align:left; }
+  footer { flex-direction:column;gap:1rem;text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<div id="cd"></div>
+<div id="cr"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nl">RG</a>
+  <div class="nr">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#exp">Work</a>
+    <a href="#awards">Awards</a>
+    <a href="#contact">Contact</a>
+    <div class="avail"><div class="dot"></div>Available</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"></div><div class="hbg2"></div>
+  <div class="hbadge">Solar Engineer · 2025</div>
+  <h1 class="ht">
+    <div class="w"><span>Roshan</span></div>
+    <div class="w ol"><span>Gawande</span></div>
+  </h1>
+  <div class="hsub">
+    <p class="htag">Assistant Project Manager — passionate about building and delivering impactful solar energy projects across India.</p>
+    <a href="#about" class="scue">Scroll</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="tkw">
+  <div class="tkt">
+    <div class="tki">EPC Solar</div><div class="tki">Project Management</div><div class="tki">Quality Control</div>
+    <div class="tki">Safety Management</div><div class="tki">Cost Control</div><div class="tki">Technical Oversight</div>
+    <div class="tki">HT/LT Cabling</div><div class="tki">MMS Installation</div><div class="tki">Pre-Commissioning</div>
+    <div class="tki">BOQ Interpretation</div><div class="tki">Piling Works</div><div class="tki">Switchyard</div>
+    <div class="tki">EPC Solar</div><div class="tki">Project Management</div><div class="tki">Quality Control</div>
+    <div class="tki">Safety Management</div><div class="tki">Cost Control</div><div class="tki">Technical Oversight</div>
+    <div class="tki">HT/LT Cabling</div><div class="tki">MMS Installation</div><div class="tki">Pre-Commissioning</div>
+    <div class="tki">BOQ Interpretation</div><div class="tki">Piling Works</div><div class="tki">Switchyard</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sl rv">00 — About</div>
+  <div class="ag">
+    <div class="aq rv">Turning <em>sunlight</em> into structured, delivered megawatts — one site at a time.</div>
+    <div class="as rv">
+      <div class="ast"><div class="asn" data-target="5">0</div><div class="asl">Years Experience</div></div>
+      <div class="ast"><div class="asn" data-target="300">0</div><div class="asl">MW Delivered</div></div>
+      <div class="ast"><div class="asn" data-target="3">0</div><div class="asl">Major Projects</div></div>
+      <div class="ast"><div class="asn" data-target="87">0</div><div class="asl">Diploma Score %</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sl rv">01 — Skills</div>
+  <div class="sg">
+    <div class="sk rv"><div class="ski">01</div><div class="skt">Project Management</div><div class="skd">End-to-end EPC execution, scheduling, and cross-team coordination on large-scale solar sites.</div><div class="tags"><span class="tag">EPC</span><span class="tag">Planning</span><span class="tag">Scheduling</span></div></div>
+    <div class="sk rv"><div class="ski">02</div><div class="skt">Quality Control</div><div class="skd">Module inspection, torque verification, alignment audits, and QC documentation across civil and electrical scopes.</div><div class="tags"><span class="tag">QA/QC</span><span class="tag">Inspection</span><span class="tag">Audit</span></div></div>
+    <div class="sk rv"><div class="ski">03</div><div class="skt">Safety Management</div><div class="skd">Site safety protocols, PTW systems, toolbox talks, and compliance with IS/IEC standards on HV sites.</div><div class="tags"><span class="tag">PTW</span><span class="tag">HSE</span><span class="tag">IS/IEC</span></div></div>
+    <div class="sk rv"><div class="ski">04</div><div class="skt">Cost Control</div><div class="skd">BOQ analysis, material planning, procurement coordination, and budget variance tracking.</div><div class="tags"><span class="tag">BOQ</span><span class="tag">Estimation</span><span class="tag">Budget</span></div></div>
+    <div class="sk rv"><div class="ski">05</div><div class="skt">Technical Oversight</div><div class="skd">HT/LT cable termination, megger testing, ABT meters, CT/PT, and GSS commissioning.</div><div class="tags"><span class="tag">HT/LT</span><span class="tag">Megger</span><span class="tag">ABT</span></div></div>
+    <div class="sk rv"><div class="ski">06</div><div class="skt">Civil & Structural</div><div class="skd">Land leveling, piling, civil foundation management, MMS erection, and drawing interpretation.</div><div class="tags"><span class="tag">Piling</span><span class="tag">MMS</span><span class="tag">Civil</span></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="exp">
+  <div class="sl rv">02 — Experience</div>
+  <div class="el">
+    <div class="er rv">
+      <div>
+        <div class="en">Ultra Vibrant Solar Energy Pvt. Ltd.</div>
+        <div class="er2">Assistant Project Manager · Leading EPC solar execution, civil & electrical activities, pre-commissioning testing, ABT meter & GSS terminations</div>
+      </div>
+      <div class="tags"><span class="tag">EPC</span><span class="tag">APM</span><span class="tag">HT/LT</span><span class="tag">ABT</span></div>
+      <div class="ey">Jul 2024 – Present</div>
+    </div>
+    <div class="er rv">
+      <div>
+        <div class="en">ACME Solar Holdings Ltd.</div>
+        <div class="er2">Project Engineer · 300 MW plant, Phalodi Pokhran, Jaisalmer · Piling, MMS erection, DC/AC works, module installation, switchyard commissioning</div>
+      </div>
+      <div class="tags"><span class="tag">300 MW</span><span class="tag">Rajasthan</span><span class="tag">DC/AC</span></div>
+      <div class="ey">Jun 2022 – Jul 2024</div>
+    </div>
+    <div class="er rv">
+      <div>
+        <div class="en">Bharat Heavy Electricals Limited (BHEL)</div>
+        <div class="er2">Internship · Heavy electrical equipment, turbines, generators, transformers, industrial safety & quality standards, Bhopal</div>
+      </div>
+      <div class="tags"><span class="tag">Internship</span><span class="tag">Turbines</span><span class="tag">QC</span></div>
+      <div class="ey">Mar 2021 – May 2022</div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS & ACHIEVEMENTS -->
+<section id="awards">
+  <div class="sl rv">03 — Awards & Achievements</div>
+  <div class="aw-grid">
+    <div class="aw-card rv">
+      <div class="aw-icon">🏆</div>
+      <div class="aw-title">Achievement / Certificate 1</div>
+      <div class="aw-sub">Update this with your award or certification title and a brief description from your LinkedIn profile.</div>
+      <div class="aw-year">Year</div>
+    </div>
+    <div class="aw-card rv">
+      <div class="aw-icon">🥇</div>
+      <div class="aw-title">Achievement / Certificate 2</div>
+      <div class="aw-sub">Update this with your award or certification title and a brief description from your LinkedIn profile.</div>
+      <div class="aw-year">Year</div>
+    </div>
+    <div class="aw-card rv">
+      <div class="aw-icon">📜</div>
+      <div class="aw-title">Professional Recognition</div>
+      <div class="aw-sub">Any commendations, safety awards, performance recognitions, or certifications earned on site.</div>
+      <div class="aw-year">Year</div>
+    </div>
+  </div>
+  <p style="font-family:var(--font-m);font-size:11px;color:var(--text2);margin-top:2rem;letter-spacing:0.06em;">
+    ↑ Replace the placeholder cards above with your actual awards — check your LinkedIn profile at <a href="https://www.linkedin.com/in/roshan-g-690b9a325" target="_blank" style="color:var(--accent1);text-decoration:none;">linkedin.com/in/roshan-g-690b9a325</a>
+  </p>
+</section>
+
+<!-- EDUCATION -->
+<section id="edu" style="background:var(--bg2);">
+  <div class="sl rv">04 — Education</div>
+  <div class="edu-grid">
+    <div class="edu-card rv"><div class="edu-sc">80%</div><div class="edu-deg">B.Tech — Electrical Engineering</div><div class="edu-sch">RGPV Bhopal (MP)</div><div class="edu-yr">2022 – 2025</div></div>
+    <div class="edu-card rv"><div class="edu-sc">87%</div><div class="edu-deg">Diploma Engineering — Electrical</div><div class="edu-sch">RGPV Bhopal (MP)</div><div class="edu-yr">2019 – 2022</div></div>
+    <div class="edu-card rv"><div class="edu-sc">78%</div><div class="edu-deg">12th — Higher Secondary</div><div class="edu-sch">MP Board</div><div class="edu-yr">2018</div></div>
+    <div class="edu-card rv"><div class="edu-sc">76%</div><div class="edu-deg">10th — Secondary School</div><div class="edu-sch">MP Board</div><div class="edu-yr">2016</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sl rv" style="justify-content:center;">05 — Contact</div>
+  <div class="ch rv">Let's <span>Talk.</span></div>
+  <p class="cs rv">Open to new project opportunities, challenging EPC roles,<br>and impactful solar energy work across India.</p>
+  <a href="mailto:electrolizroshan@gmail.com" class="cta rv">electrolizroshan@gmail.com →</a>
+  <div class="soc rv">
+    <a href="https://www.linkedin.com/in/roshan-g-690b9a325" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="mailto:electrolizroshan@gmail.com">Email</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2025 Roshan Gawande</span>
+  <a href="#hero">Back to top ↑</a>
+</footer>
+
+<script>
+/* CURSOR */
+const cd = document.getElementById('cd'), cr = document.getElementById('cr');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+gsap.ticker.add(() => {
+  cd.style.left=mx+'px'; cd.style.top=my+'px';
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  cr.style.left=rx+'px'; cr.style.top=ry+'px';
+});
+
+/* NAV */
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('sc', scrollY > 50);
+});
+
+/* HERO REVEAL */
+window.addEventListener('DOMContentLoaded', () => {
+  const badge = document.querySelector('.hbadge');
+  const words = document.querySelectorAll('.ht .w span');
+  const tagline = document.querySelector('.htag');
+  const scue = document.querySelector('.scue');
+  setTimeout(() => { badge.style.transition='opacity 0.6s'; badge.style.opacity='1'; }, 200);
+  words.forEach((w,i) => setTimeout(() => {
+    w.style.transition='transform 0.85s cubic-bezier(0.16,1,0.3,1),opacity 0.85s';
+    w.style.transform='translateY(0)'; w.style.opacity='1';
+  }, 400+i*200));
+  setTimeout(() => {
+    [tagline,scue].forEach(el => {
+      el.style.transition='opacity 0.7s,transform 0.7s';
+      el.style.opacity='1'; el.style.transform='none';
+    });
+  }, 900);
+});
+
+/* SCROLL REVEAL */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.14 });
+document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+
+/* STAT COUNTERS */
+const sobs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    const el = e.target, target = +el.dataset.target;
+    const suffix = target <= 10 ? '+' : (target === 87 ? '%' : '');
+    const dur = 1500, t0 = performance.now();
+    (function tick(now) {
+      const p = Math.min((now-t0)/dur,1);
+      const ease = 1-Math.pow(1-p,3);
+      el.textContent = Math.floor(ease*target) + (p<1 ? '' : suffix);
+      if(p < 1) requestAnimationFrame(tick);
+    })(t0);
+    sobs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.asn').forEach(n => sobs.observe(n));
+</script>
+</body>
+</html>
